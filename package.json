@@ -1,0 +1,16 @@
+{
+  "name": "palm-universe",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "build:cosmos": "node build.mjs",
+    "start": "node serve.mjs",
+    "pico": "node serve.mjs --pico --open",
+    "cosmos": "node serve.mjs --pico --open",
+    "test": "node tests/solar-test.cjs"
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": { "three": "0.185.1" },
+  "devDependencies": { "esbuild": "0.28.2", "playwright": "1.62.1" }
+}

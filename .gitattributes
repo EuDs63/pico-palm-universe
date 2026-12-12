@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.png binary
+*.jpg binary
+*.bin binary
+*.apk binary
+*.zip binary
+native/notices/* -text

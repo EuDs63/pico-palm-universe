@@ -1,0 +1,41 @@
+# Local SDKs, downloads, generated build and test outputs
+/.tools/
+node_modules/
+.gradle/
+.cxx/
+**/build/
+**/.build/
+/native/releases/
+*.apk
+*.idsig
+*.aab
+*.exe
+*.o
+*.so
+*.class
+*.dex
+*.log
+*.tmp
+__pycache__/
+
+# Developer identity & signing material
+*.p12
+*.keystore
+*.jks
+*.pem
+*.key
+*.pfx
+local.properties
+.env
+.env.*
+!.env.example
+
+# Generated single-file browser bundles
+/掌中宇宙.html
+
+# Local editor state
+.idea/
+.vs/
+.vscode/
+.DS_Store
+Thumbs.db

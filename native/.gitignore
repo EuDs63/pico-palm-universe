@@ -1,0 +1,12 @@
+build/
+*.idsig
+*.p12
+*.keystore
+# Extra local stills from the all-destinations render test
+/portal.png
+/mercury.png
+/venus.png
+/mars.png
+/jupiter.png
+/uranus.png
+/neptune.png

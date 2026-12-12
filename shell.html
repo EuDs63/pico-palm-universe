@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#040716">
+<title>掌中宇宙　·　Pocket Cosmos</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0;overflow:hidden;background:#040714;color:#f6f3ed;font:14px/1.6 'Microsoft YaHei UI','PingFang SC',sans-serif;user-select:none}
+#universe{display:block;width:100%;height:100%;position:fixed;inset:0;touch-action:none;cursor:grab}
+#universe:active{cursor:grabbing}
+[hidden]{display:none!important}button{display:inline-flex;align-items:center;justify-content:center;gap:9px;appearance:none;border:none;padding:0;color:inherit;font:inherit;background:none;cursor:pointer;letter-spacing:.07em;white-space:nowrap;transition:color .2s,background .2s,border-color .2s;touch-action:manipulation}
+button:focus-visible{outline:2px solid #e7c599;outline-offset:4px}
+svg{display:block;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;width:20px;height:20px}
+#screen{position:fixed;inset:0;pointer-events:none;z-index:2;background:linear-gradient(180deg,#05071569,transparent 25%,transparent 73%,#030612ad)}
+#screen button,#screen nav{pointer-events:auto}
+#top,footer{position:absolute;left:4vw;right:4vw;display:flex;align-items:center;justify-content:space-between;gap:12px}
+#top{top:4.5vh}footer{bottom:4.3vh}
+#brand{display:flex;align-items:center;gap:13px;font:14px Georgia,serif;letter-spacing:.28em;color:#f7dfba}
+#brand svg{width:39px;height:39px;stroke-width:1.1}
+#bar{display:flex;align-items:center;gap:10px}
+.round,.entry{height:44px;border:1px solid #e2edff40;border-radius:42px;background:#0b13265c;backdrop-filter:blur(18px)}
+.round{width:44px}.entry{padding:0 21px}
+.round:hover,.entry:hover{background:#f3f6ff21}
+.primary{background:#f6d7a7;color:#21160c;border-color:transparent}
+.primary:hover{background:#ffe7c8}
+#intro{position:absolute;left:6.5vw;top:25%;text-shadow:0 1px 13px #02030980}
+#intro small{display:flex;align-items:center;gap:13px;font-size:12px;color:#dfcda8;letter-spacing:.25em}
+#intro small:before{content:'';height:1px;width:32px;background:#e7c794b0}
+h1{margin:.09em 0 .16em;font:400 clamp(47px,5.4vw,105px)/1.34 'STKaiti','KaiTi','Noto Serif SC','Songti SC',serif;letter-spacing:.06em}
+#intro p{margin:0;color:#c8d2e4;font-weight:300;font-size:clamp(13px,1.06vw,18px);letter-spacing:.13em}
+#preview{margin-top:26px;font-size:14px;color:#f9daaa;gap:11px;height:42px}
+#preview svg{border:1px solid #ebcc9280;width:33px;height:33px;border-radius:50%;padding:7px}
+#preview:hover{color:#fff}
+#dock{display:flex;align-items:center;gap:2px;position:absolute;bottom:11vh;left:50%;transform:translateX(-50%);background:#0b1221a1;border:1px solid #bbd1fb29;padding:6px;border-radius:24px;box-shadow:0 8px 52px #0003;backdrop-filter:blur(18px)}
+#dock button{color:#c4cce0;flex-direction:column;justify-content:center;gap:6px;font-size:12px;width:clamp(60px,5.4vw,98px);height:68px;border-radius:18px}
+#dock button:hover,#dock button[aria-pressed=true]{background:#fff1d614;color:#ffe4b8}
+.orb{position:relative;display:block;aspect-ratio:1;border-radius:50%;width:22px;background:var(--tone);box-shadow:inset -6px -4px 8px #020412b5,inset 1px 1px 3px #fff5,0 0 12px #849ade19}
+#dock button:nth-child(1) .orb{width:17px;margin:2.5px 0}
+#dock button:nth-child(6) .orb{width:19px;margin:1.5px 0}
+#dock button:nth-child(6) .orb:after{content:'';position:absolute;inset:5px -8px;border:1.8px solid #dabb8f;border-top-color:transparent;border-radius:50%;transform:rotate(-23deg)}
+#detail{position:absolute;top:55%;left:6.5vw;display:flex;align-items:center;gap:12px;font-size:14px;letter-spacing:.12em;color:#e9f2ff}
+#detail strong{font:400 22px 'Noto Serif SC','Songti SC',serif;letter-spacing:.1em}
+#detail span{color:#e8c895;font:13px Georgia;letter-spacing:.21em}
+#hint{display:flex;gap:12px;align-items:center;color:#acb8d2;letter-spacing:.09em;font-size:12px}
+#ops{display:flex;gap:22px;color:#e6eaf4;font-size:13px}
+#ops button{height:36px}
+#ops button:hover{color:#ffddaf}
+#ops svg{width:17px;height:17px}
+#loading{position:fixed;inset:0;display:grid;place-content:center;letter-spacing:.22em;background:#040714;color:#ffe1a7;z-index:4}
+dialog{border:1px solid #d0daee36;border-radius:22px;color:#f2e9dc;background:#090f20f7;width:min(90vw,490px);padding:32px;line-height:1.85;max-height:90vh;user-select:text}
+dialog::backdrop{background:#000716ad;backdrop-filter:blur(10px)}
+dialog h2{font-weight:400;margin:0 0 11px;letter-spacing:.07em}
+#message{white-space:pre-line;color:#c6d1e8}dialog form{margin-top:20px}
+#mute .off,#motion .resume{display:none}#mute[data-off=true] .off,#motion[data-off=true] .resume{display:block}#mute[data-off=true] .on,#motion[data-off=true] .pause{display:none}
+@media(max-width:840px){#brand{font-size:11px;letter-spacing:.16em}#brand svg{width:28px}#top{top:3vh}#bar{gap:7px}.entry{padding:0 14px}.entry,.round{height:40px;font-size:13px}.round{width:40px}#intro{left:5vw}#intro small{font-size:11px}#intro p{letter-spacing:.03em}#ops{gap:14px}#hint{font-size:11px;letter-spacing:.03em}}
+@media(max-aspect-ratio:1/1){
+ #intro{left:0;top:12.2%;width:100%;text-align:center}h1{font-size:clamp(39px,10vw,76px);margin:0}#intro small{display:none}#intro p{font-size:13px;letter-spacing:.07em}#preview{margin-top:6px;font-size:12px;height:34px}
+ #preview svg{width:24px;height:24px;padding:4px}
+ #brand span,#hint,#bar #full{display:none}
+ #dock{left:3vw;right:3vw;transform:none;bottom:10%;justify-content:space-around;padding:4px;gap:0}
+ #dock button{width:12.5%;font-size:clamp(10px,2.8vw,13px);letter-spacing:0;height:60px}
+ footer{bottom:2.8vh;justify-content:center}
+ #detail{left:50%;transform:translateX(-50%);top:auto;bottom:calc(10% + 84px);white-space:nowrap}
+ .entry{padding:0 12px;font-size:12px;gap:6px}.entry svg{width:16px}
+}
+@media(max-width:380px){#brand{display:none}#bar{width:100%;justify-content:center}}
+@media(max-height:530px) and (orientation:landscape){#top{top:10px}#brand span,#hint,.entry svg{display:none}#intro{top:23%}#intro p,#intro small{display:none}h1{font-size:40px}#preview{margin:0}#dock{bottom:5vh;padding:3px}#dock button{height:49px;width:48px;font-size:11px;gap:3px}footer{bottom:4vh;justify-content:flex-end}#ops{flex-direction:column;gap:0}#detail{top:60%}}
+</style>
+</head>
+<body>
+<canvas id="universe" aria-label="三维太阳系，拖动旋转，滚轮缩放，点击行星近观"></canvas>
+<div id="screen">
+  <header id="top">
+    <div id="brand"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="12.5"/><ellipse cx="20" cy="20" rx="19.5" ry="6.6" transform="rotate(-33 20 20)"/><circle cx="20" cy="20" r="3.4" fill="currentColor"/><path d="M30 2V10M26 6H34"/></svg><span>POCKET COSMOS</span></div>
+    <div id="bar">
+      <button id="mute" class="round" title="开启声音 (M)" aria-label="开启声音" data-off="true"><svg viewBox="0 0 24 24"><path d="M3 9H7L12 5V19L7 15H3Z"/><path class="on" d="M15 8Q19 12 15 16M18 5Q25 12 18 19"/><path class="off" d="M16 9L22 15M22 9L16 15"/></svg></button>
+      <button id="full" class="round" title="切换全屏" aria-label="切换全屏"><svg viewBox="0 0 24 24"><path d="M3 9V4H9M15 4H21V9M21 15V20H15M9 20H3V15"/></svg></button>
+      <button id="help" class="round" title="交互指南" aria-label="交互指南"><svg viewBox="0 0 24 24"><path d="M8 8C8 3 16 3 16 8Q16 10 13 12Q12 13 12 15M12 19V19.2"/></svg></button>
+      <button id="vr" class="entry" hidden><svg viewBox="0 0 24 24"><path d="M3 6Q12 4 21 6Q23 6 23 10V16Q23 19 20 19H17Q15 19 13 16Q12 14 11 16Q9 19 7 19H4Q1 19 1 16V10Q1 6 3 6Z"/><circle cx="7" cy="12" r="1.7"/><circle cx="17" cy="12" r="1.7"/></svg>星空 VR</button>
+      <button id="ar" class="entry primary" hidden><svg viewBox="0 0 24 24"><path d="M12 2L21 7V17L12 22L3 17V7ZM12 22V12L21 7M12 12L3 7"/></svg>房间 MR</button>
+      <button id="device" class="entry primary">在 PICO 中打开</button>
+    </div>
+  </header>
+  <section id="intro">
+    <small>空间实验　/　02</small>
+    <h1>掌中宇宙</h1>
+    <p>托起一颗太阳，展开八颗行星。</p>
+    <button id="preview"><svg viewBox="0 0 24 24"><path d="M5 12H19M13 6L19 12L13 18"/></svg><span>重演星系诞生</span></button>
+  </section>
+  <nav id="dock" aria-label="近观行星"></nav>
+  <div id="detail" hidden aria-live="polite"><strong></strong><span></span><button id="back" title="放回轨道" aria-label="放回轨道">×</button></div>
+  <footer>
+    <div id="hint"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 7V10"/></svg>拖动旋转　·　滚轮缩放　·　点击行星近观</div>
+    <div id="ops"><button id="motion"><svg viewBox="0 0 20 20"><path class="pause" d="M7 4V16M13 4V16" stroke-width="2"/><path class="resume" d="M5 3L16 10L5 17Z"/></svg><span>暂停公转</span></button>
+    <button id="reset"><svg viewBox="0 0 24 24"><path d="M4 10A8 8 0 1 1 5 17M4 4V10H10"/></svg>归位</button></div>
+  </footer>
+</div>
+<div id="loading">正在点亮恒星…</div>
+<dialog id="info"><h2></h2><div id="message"></div><form method="dialog"><button class="entry primary">知道了</button></form></dialog>
+<!-- APPLICATION -->
+</body>
+</html>
